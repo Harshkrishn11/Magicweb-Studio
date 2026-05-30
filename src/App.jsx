@@ -84,7 +84,7 @@ function Navbar() {
           </span>
         </div>
         {/* Links */}
-        <div style={{ display: 'flex', gap: '2rem', fontSize: '0.95rem', fontWeight: 500, color: 'rgba(255,255,255,0.65)' }}>
+        <div className="nav-links">
           {['Services', 'Portfolio', 'Pricing'].map(l => (
             <a key={l} href={`#${l.toLowerCase()}`}
               onMouseEnter={e => e.target.style.color = '#fff'}
@@ -235,7 +235,7 @@ function Hero() {
           </div>
 
           {/* Floating phone */}
-          <div style={{ position: 'absolute', right: '-10%', bottom: '5%', width: '140px', animation: 'float 6s ease-in-out infinite 1.5s', zIndex: 10 }}>
+          <div className="mockup-phone" style={{ position: 'absolute', right: '-10%', bottom: '5%', width: '140px', animation: 'float 6s ease-in-out infinite 1.5s', zIndex: 10 }}>
             {/* Phone Body */}
             <div style={{ 
               background: 'linear-gradient(135deg, rgba(40,40,40,0.9) 0%, rgba(10,10,10,0.95) 100%)', 
@@ -258,7 +258,7 @@ function Hero() {
           </div>
 
           {/* Floating badge 1 (Left top) */}
-          <div style={{ 
+          <div className="mockup-badge-1" style={{ 
             position: 'absolute', left: '-18%', top: '15%', 
             background: 'linear-gradient(135deg, rgba(20,20,20,0.9), rgba(10,10,10,0.95))', 
             backdropFilter: 'blur(24px)', 
@@ -279,7 +279,7 @@ function Hero() {
           </div>
 
           {/* Floating badge 2 (Left bottom) */}
-          <div style={{ 
+          <div className="mockup-badge-2" style={{ 
             position: 'absolute', left: '-12%', bottom: '20%', 
             background: 'linear-gradient(135deg, rgba(20,20,20,0.9), rgba(10,10,10,0.95))', 
             backdropFilter: 'blur(24px)', 
@@ -379,15 +379,15 @@ function Services() {
         </div>
 
         {/* Bento grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'auto auto', gap: '1.25rem' }}>
+        <div className="grid-bento">
           {/* Large feature card */}
-          <div style={{ gridColumn: '1 / 2', gridRow: '1 / 3' }}>
+          <div className="bento-large">
             <ServiceCard {...services[0]} delay={0} />
           </div>
-          <div style={{ gridColumn: '2 / 3', gridRow: '1 / 2' }}><ServiceCard {...services[1]} delay={80} /></div>
-          <div style={{ gridColumn: '3 / 4', gridRow: '1 / 2' }}><ServiceCard {...services[2]} delay={160} /></div>
-          <div style={{ gridColumn: '2 / 3', gridRow: '2 / 3' }}><ServiceCard {...services[3]} delay={240} /></div>
-          <div style={{ gridColumn: '3 / 4', gridRow: '2 / 3' }}><ServiceCard {...services[4]} delay={320} /></div>
+          <div className="bento-item-1"><ServiceCard {...services[1]} delay={80} /></div>
+          <div className="bento-item-2"><ServiceCard {...services[2]} delay={160} /></div>
+          <div className="bento-item-3"><ServiceCard {...services[3]} delay={240} /></div>
+          <div className="bento-item-4"><ServiceCard {...services[4]} delay={320} /></div>
         </div>
       </div>
     </section>
@@ -499,7 +499,7 @@ function Advantage() {
         </div>
 
         {/* Stats row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1px', background: 'rgba(255,255,255,0.06)', borderRadius: '24px', overflow: 'hidden', marginBottom: '4rem' }}>
+        <div className="grid-stats" style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '24px', overflow: 'hidden', marginBottom: '4rem' }}>
           {[{ n: 250, s: '+', l: 'Websites Delivered', c: '#FFB800' }, { n: 98, s: '%', l: 'Client Satisfaction', c: '#00F0FF' }, { n: 2, s: ' Days', l: 'Avg. Delivery Time', c: '#A855F7' }].map((s, i) => (
             <div key={i} style={{ background: 'rgba(255,255,255,0.03)', padding: '3rem 2rem', textAlign: 'center' }}>
               <div style={{ fontFamily: 'var(--font)', fontSize: '3.5rem', fontWeight: 900, color: s.c, lineHeight: 1, marginBottom: '0.5rem' }}>
@@ -511,7 +511,7 @@ function Advantage() {
         </div>
 
         {/* Advantage cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
+        <div className="grid-adv">
           {advantages.map((adv, i) => {
             const [ref, visible] = useReveal();
             const [hovered, setHovered] = useState(false);
@@ -561,8 +561,7 @@ function Pricing() {
       <div style={{ position: 'absolute', width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,240,255,0.08), transparent 70%)', bottom: '10%', left: '5%', animation: 'orb-3 10s ease-in-out infinite', pointerEvents: 'none' }} />
 
       <div className="container">
-        <div ref={ref} style={{
-          display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center',
+        <div ref={ref} className="grid-pricing" style={{
           opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateY(50px)',
           transition: 'all 0.9s cubic-bezier(0.175,0.885,0.32,1.275)',
         }}>
@@ -647,7 +646,7 @@ function Pricing() {
                 Sab Kuch Included Hai
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="grid-pricing-feat">
                 {pricingFeatures.map((feat, i) => (
                   <div key={i} style={{
                     display: 'flex', alignItems: 'center', gap: '0.75rem',
@@ -738,7 +737,7 @@ function Footer() {
       {/* Footer */}
       <footer style={{ background: '#050505', borderTop: '1px solid rgba(255,255,255,0.06)', padding: '4rem 0 2rem' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '3rem', marginBottom: '3rem' }}>
+          <div className="grid-footer" style={{ marginBottom: '3rem' }}>
             {/* Brand col */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
