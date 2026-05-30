@@ -313,6 +313,7 @@ const services = [
   { emoji: '🎨', title: 'Logo Design', sub: 'Unique Brand Identity', desc: 'Ek logo jo aapki brand ki pehchaan bane — bold, memorable, aur professional.', color: '#FFB800', span: '' },
   { emoji: '🖼️', title: 'Banner Template Design', sub: 'Social Media Promotion', desc: 'Har post, story, aur banner jo feed mein stand out kare.', color: '#A855F7', span: '' },
   { emoji: '📇', title: 'Business Card Design', sub: 'Premium Print Design', desc: 'First impression hamesha lasting hoti hai — premium cards jo yaad rahein.', color: '#00E676', span: '' },
+  { emoji: '📱', title: 'App Development', sub: 'iOS & Android Apps', desc: 'Apne customers ki pocket mein raho. Ek premium, fast aur secure mobile app jo aapke business ko next level par le jaye.', color: '#FF0055', span: '' },
 ];
 
 function ServiceCard({ emoji, title, sub, desc, color, delay = 0 }) {
@@ -388,6 +389,7 @@ function Services() {
           <div className="bento-item-2"><ServiceCard {...services[2]} delay={160} /></div>
           <div className="bento-item-3"><ServiceCard {...services[3]} delay={240} /></div>
           <div className="bento-item-4"><ServiceCard {...services[4]} delay={320} /></div>
+          <div className="bento-wide"><ServiceCard {...services[5]} delay={400} /></div>
         </div>
       </div>
     </section>
